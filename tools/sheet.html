@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0"><canvas id=c width=100 height=100></canvas><script type=module>
+import * as A from './shapes.js'; import * as B from './things.js'; window.A=A; window.B=B;
+window.draw=(g,sh)=>{g.lineJoin=g.lineCap='round';for(const s of sh.flat(1/0).length?sh:[]){if(!s)continue;const [q,f,l,clip]=s;if(clip){g.save();g.clip(clip)}if(l){g.lineWidth=l;g.strokeStyle=f;g.stroke(q)}else{g.fillStyle=f;g.fill(q)}if(clip)g.restore()}};
+window.part=(fn,k,box)=>{const n=Math.ceil(box*2*k),v=document.createElement('canvas');v.width=v.height=n;const g=v.getContext('2d');g.setTransform(k,0,0,k,n/2,n/2);draw(g,fn());return v.toDataURL()};
+window.ready=1</script>

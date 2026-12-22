@@ -1,0 +1,9 @@
+{
+  "name": "wrong-century",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "balance": "node tools/balance.mjs 30"
+  }
+}

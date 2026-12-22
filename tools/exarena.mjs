@@ -1,0 +1,2 @@
+import { open } from './browser.mjs'; import fs from 'fs'; import { ARENA } from '../arenas.js'; const { p, done } = await open('tools/arena.html'); await p.waitForFunction('window.ready', null, { timeout: 30000 }); const only = process.argv.slice(2);
+for (const id of only.length ? only : Object.keys(ARENA)) { const r = await p.evaluate(id => get(id), id); fs.mkdirSync('/tmp/ar/' + id, { recursive: true }); for (const k in r) fs.writeFileSync(`/tmp/ar/${id}/${k}.png`, Buffer.from(r[k].split(',')[1], 'base64')); } console.log('exported'); await done();

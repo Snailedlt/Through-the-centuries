@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+*.sf3
+.DS_Store

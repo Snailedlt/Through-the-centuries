@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0"><script type=module>
+import {figure,beast,BASE,STANCE,AN} from '../anim.js'; import {loadIndex,sheet} from '../pics.js'; await loadIndex('../assets/');
+const img=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+const FX={samurai:.66,viking:.36,thief:.72,crossbow:.42,soldier:.4,cowboy:.5,doctor:.66,pirate:.7,urumi:.5,caveman:.3,lakota:.34,ninja:.55,knight:.5,immortal:.5,mongol:.42,shepherd:.3};
+function whip(g,x,y,z){const d=new Path2D(`M${x+8*z} ${y-70*z}C${x-40*z} ${y-40*z} ${x-100*z} ${y-90*z} ${x-78*z} ${y-130*z}C${x-60*z} ${y-160*z} ${x-30*z} ${y-120*z} ${x-60*z} ${y-96*z}C${x-100*z} ${y-70*z} ${x-110*z} ${y-10*z} ${x-60*z} ${y-3*z}S${x+60*z} ${y-14*z} ${x+88*z} ${y-5*z}`);g.lineCap='round';for(const [w,c] of [[11,'#141018'],[6,'#d5dce6'],[2,'#fff']]){g.lineWidth=w*z;g.strokeStyle=c;g.stroke(d)}}
+window.draw=async(id,W,H,z,cx,cy,horse)=>{await sheet(id,1);await sheet('things',1);await sheet('things',.5);const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');const b=await img('../assets/ar/'+id+'-back.webp'),k=Math.max(W/b.width,H/b.height)*1.02;g.imageSmoothingQuality='high';g.drawImage(b,(W-b.width*k)*(FX[id]??.5),(H-b.height*k)*.5,b.width*k,b.height*k);
+ const p={...BASE,...STANCE[id]};if(id==='mongol'&&horse){beast(g,'horse',[z,0,0,z,cx,cy],.06,0,{});Object.assign(p,{lR:66,kR:62,lL:66,kL:62})}
+ if(horse){g.setTransform(1,0,0,1,0,0);g.globalAlpha=.35;g.fillStyle='#000';g.beginPath();g.ellipse(cx,cy+4*z,(id==='mongol'?105:58)*z,8*z,0,0,7);g.fill();g.globalAlpha=1;if(id==='mongol')beast(g,'horse',[z,0,0,z,cx,cy],.06,0,{})}
+ if(id==='urumi'){g.setTransform(1,0,0,1,0,0);whip(g,cx,cy,z)}figure(g,id,p,[z,0,0,z,cx,cy],{full:1,lift:id==='mongol'&&horse?62:0,bolt:1,feathers:4,wp:id!=='urumi',plates:2});return c.toDataURL('image/png')};window.ready=1</script>
